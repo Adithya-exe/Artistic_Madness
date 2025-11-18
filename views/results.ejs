@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Results</title>
+
+    <link rel="stylesheet" href="/css/results.css">
+</head>
+<body>
+
+    <% 
+        // Sort scores
+        const rankedPlayers = players.sort((a, b) => b.score - a.score); 
+        const winner = rankedPlayers[0];
+    %>
+
+    <div class="results-container">
+
+        <!-- Header -->
+        <h1 class="results-title">⚔️ Game Over ⚔️</h1>
+
+        <!-- Winner Block -->
+        <div class="winner-card">
+            <h2 class="winner-name">🏆 Winner: <%= winner.username %> 🏆</h2>
+            <p class="winner-score"><%= winner.score %> Points</p>
+        </div>
+
+        <!-- Rankings -->
+        <div class="ranking-section">
+            <h3>Final Rankings</h3>
+
+            <% rankedPlayers.forEach((player, index) => { %>
+                <div class="rank-row <%= index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : '' %>">
+                    <div class="rank-position">#<%= index + 1 %></div>
+                    <div class="rank-name"><%= player.username %></div>
+                    <div class="rank-score"><%= player.score %></div>
+                </div>
+            <% }) %>
+        </div>
+
+        <a href="/" class="back-btn">Return to Lobby</a>
+    </div>
+
+</body>
+</html>

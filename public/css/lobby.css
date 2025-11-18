@@ -1,0 +1,84 @@
+/* ---------------------------- */
+/*  LOBBY.CSS */
+/* ---------------------------- */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cormorant Garamond', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #060918 url("../images/artisticlobby.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form {
+    background-color: rgba(233, 195, 80, 0.5);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(4px);
+}
+
+.heading h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.formInput {
+    display: flex;
+    flex-direction: column;
+}
+
+.formInput label {
+    margin-top: 10px;
+    font-weight: 500;
+    color: #000000;
+    letter-spacing: 0.5px;
+}
+
+.formInput input {
+    padding: 12px 14px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+}
+
+.formInput input:focus {
+    border-color: #d5de2d;
+    box-shadow: 0 0 5px rgba(0,123,255,0.2);
+}
+
+.formInput button {
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    background-color: #f2d062;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.formInput button:hover {
+    background-color: #d1bd0a;
+}
+
+.formInput button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+.data {
+    width: 100%;
+}

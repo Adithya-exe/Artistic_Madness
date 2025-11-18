@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistic Madness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/lobby.css">
+    
+</head>
+
+
+<body>
+
+    <div class="form">
+        <div class="heading"> <h2>Artistic Madness</h2></div>
+
+        <div class="data">
+            <form action="/inRoom"  class ="formInput" method="post">
+                <label for="uname"  style="font-size: larger; color: black;">Enter name</label><br>
+                <input type="text" name="username" id="uname" required>
+
+                <button id="createRoom">Create Room</button><br><br>
+                <button id="joinRoom">Join Room</button>
+                <% if (error) { %>
+                    <p style="color: rgb(217, 239, 18); font-size: larger;"><%= error %></p>
+                    <% } %>
+            </form>
+        </div>
+    </div>
+    
+</body>
+
+<script>
+const form = document.querySelector('.formInput');
+const createRoom = document.querySelector('#createRoom');
+const joinRoom = document.querySelector('#joinRoom');
+
+let activeMode = null;
+
+function removeDynamicFields() {
+    const dynamicNodes = form.querySelectorAll('.dynamic-field');
+    dynamicNodes.forEach(node => node.remove());
+}
+
+function createLabeledInput({ id, name, label, type = "text", min, max, value, required = true }) {
+    const labelEl = document.createElement('label');
+    labelEl.setAttribute('for', id);
+    labelEl.textContent = label;
+    labelEl.classList.add('dynamic-field');
+
+    const inputEl = document.createElement('input');
+    inputEl.id = id;
+    inputEl.name = name;
+    inputEl.type = type;
+    if (min !== undefined) inputEl.min = min;
+    if (max !== undefined) inputEl.max = max;
+    if (value !== undefined) inputEl.value = value;
+    inputEl.required = required;
+    inputEl.classList.add('dynamic-field');
+
+    form.appendChild(labelEl);
+    form.appendChild(inputEl);
+}
+
+function createSubmit(content) {
+    const btn = document.createElement('button');
+    btn.innerText = content;
+    btn.type = 'submit';
+    btn.id = "finalSubmit";
+    btn.classList.add('dynamic-field');
+    form.appendChild(btn);
+}
+
+createRoom.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (activeMode === "create") return;
+    activeMode = "create";
+    removeDynamicFields();
+
+    createLabeledInput({
+        id: "createPassword",
+        name: "createPassword",
+        label: "Enter password for room:"
+    });
+
+    createLabeledInput({
+        id: "totalRounds",
+        name: "totalRounds",
+        label: "Total rounds:",
+        type: "number",
+        min: 1,
+        value: 3
+    });
+
+    createLabeledInput({
+        id: "playerLimit",
+        name: "playerLimit",
+        label: "Player limit:",
+        type: "number",
+        min: 2,
+        max: 12,
+        value: 8
+    });
+
+    createLabeledInput({
+        id: "customWords",
+        name: "customWords",
+        label: "Custom words (comma-separated):",
+        type: "text",
+        required: false
+    });
+
+    createSubmit("Create Room");
+});
+
+joinRoom.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (activeMode === "join") return;
+    activeMode = "join";
+    removeDynamicFields();
+
+    createLabeledInput({
+        id: "joinRoomId",
+        name: "roomId",
+        label: "Enter Room ID:"
+    });
+
+    createLabeledInput({
+        id: "joinPassword",
+        name: "roomPassword",
+        label: "Enter room password:"
+    });
+
+    createSubmit("Join Room");
+});
+</script>
+</html>

@@ -1,0 +1,291 @@
+/* =========================================================
+   GLOBAL SETTINGS
+========================================================= */
+
+* {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #060918 url("../images/inRoom.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+/* Glass background reusable */
+.glass {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+  border-radius: 12px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.brand-link {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #494328;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: underline;
+}
+
+.round-info h3 {
+  margin: 4px 0;
+}
+
+
+/* =========================================================
+   MAIN 3-PANEL LAYOUT
+========================================================= */
+
+.inroom-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px 32px;
+}
+
+
+/* =========================================================
+   PLAYERS PANEL (LEFT SIDE)
+========================================================= */
+
+.players-panel {
+  order: 1;
+  width: 25%;          /* ⬆ more space */
+  min-width: 260px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.players-panel {
+  color: #000000;
+  font-weight: 600;
+}
+
+.players-panel button {
+  background:   #f1d135;
+
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: medium;
+  font-weight: 600;
+}
+
+.players-panel button:disabled {
+  background: rgba(200,200,200,0.4);
+  cursor: not-allowed;
+}
+
+#playersList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.playerBox {
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.drawer {
+  color: #ff6b6b;
+}
+
+
+/* =========================================================
+   CANVAS PANEL (CENTER)
+========================================================= */
+
+.canvas-panel {
+  order: 2;
+  flex: 0 0 55%;         /* ⬇ reduced width */
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.canvas-panel h2 {
+  color: #000000;
+  font-weight: 600;
+}
+
+#drawCanvas {
+  border: 2px solid #000000;
+  background: rgba(255,255,255,0.85);
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#drawCanvas.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#clearCanvasBtn {
+  margin-top: 12px;
+  background: #f4ce25;
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   CHAT PANEL (RIGHT SIDE)
+========================================================= */
+
+.chat-panel {
+  order: 3;
+  width: 20%;        /* ⬆ keep same */
+  min-width: 220px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-panel button {
+  background: #f4ce25;
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.chatResponse {
+  list-style: none;
+  padding: 8px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+}
+
+.chatResponse li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: medium;
+}
+
+.chatResponse li:last-child {
+  border-bottom: none;
+}
+
+#guessForm {
+  display: flex;
+  gap: 8px;
+}
+
+#guessForm input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: white;
+  
+  color: #080404;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+#startGameBtn {
+  background-color: rgba(246, 240, 50, 0.85);
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.3s, transform 0.1s ease-in-out, box-shadow 0.2s;
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+#startGameBtn:hover:not(:disabled) {
+  background-color: #dbbd48;
+}
+
+#startGameBtn:disabled {
+  background: rgba(158, 223, 161, 0.6);
+  cursor: not-allowed;
+}
+
+#guessBtn {
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #dbbd48;
+  backdrop-filter: blur(4px);
+  color: white;
+  transition: 0.2s ease;
+  font-family: "Cormorant Garamond", serif;
+}
+
+#guessBtn:hover {
+  background: rgba(234, 210, 22, 0.45);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+  .inroom-layout {
+    flex-direction: column;
+  }
+
+  .players-panel,
+  .chat-panel,
+  .canvas-panel {
+    width: 100%;
+    flex: none;
+  }
+}

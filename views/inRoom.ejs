@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Room</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/inRoom.css">
+
+    <style>
+        .drawer { color: red; font-weight: bold; }
+        .playerBox { display: flex; justify-content: space-between; padding: 5px; }
+    </style>
+</head>
+
+<body>
+    <header class="room-header">
+        <div>
+            <a class="brand-link" id="homeLink" href="/">Artistic Madness</a>
+            <h2>Room ID: <span id="roomId"></span></h2>
+        </div>
+        <div class="round-info">
+            <h3 id="roundDisplay">Round: </h3>
+            <h3 id="timer">Time: 0</h3>
+        </div>
+        <div id="hostControls"></div>
+    </header>
+
+    <div class="inroom-layout">
+        <aside class="players-panel">
+            <h3>Players</h3>
+            <div id="playersList"></div>
+            <button id="Leave">Leave Room</button>
+        </aside>
+
+        <main class="canvas-panel">
+            <div id="drawerUI">
+                <h2 id="drawerHeading">Waiting for drawer...</h2>
+                <p id="drawerSubtext">The drawer will appear here when the round starts.</p>
+                <h3 id="wordDisplay"></h3>
+                <canvas id="drawCanvas" width="500" height="350"></canvas>
+                <button id="clearCanvasBtn" type="button">Clear Canvas</button>
+            </div>
+
+            <div id="guessUI" style="display:none;">
+                <h2>Guess the word!</h2>
+                <form id="guessForm">
+                    <input type="text" id="guessInput" placeholder="Type your guess...">
+                    <button id="guessBtn" type="submit">Guess</button>
+                </form>
+            </div>
+        </main>
+
+        <aside class="chat-panel">
+            <h3>Chat</h3>
+            <form class="sendMessage">
+                <input type="text" name="response" id="response" placeholder="Type message...">
+                <button type="submit">Send</button>
+            </form>
+            <ul class="chatResponse"></ul>
+        </aside>
+    </div>
+
+
+    <!-- JS FILES -->
+    <script src="./socket.io/socket.io.js"></script>
+
+    <script>
+        const bootstrapData = JSON.parse(String.raw`<%- JSON.stringify({ formData: data, roomDetails }) %>`);
+        window.formData = bootstrapData.formData;
+        window.roomDetails = bootstrapData.roomDetails;
+    </script>
+
+    <script src="./js/socket.js"></script>
+    <script src="./js/game.js"></script>
+</body>
+</html>
