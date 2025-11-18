@@ -3,6 +3,7 @@ const socketio = require('socket.io');
 const session = require('express-session');
 const fetch = require('node-fetch');
 const app = express();
+const cors = require('cors');
 const Structure = require('./public/js/gameLogic/roomStructure');
 const path = require('path');
 
@@ -13,13 +14,23 @@ app.use(session({
   cookie: { secure: false, maxAge: 60000 }
 }));
 
+app.use(cors());
 app.use(express.static(__dirname + '/public'));
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 app.set('views', path.join(__dirname, '/views'));
 
-const expressServer = app.listen(5000, () => console.log('Server running on port 5000'));
-const io = socketio(expressServer);
+const PORT = process.env.PORT || 5000;
+
+const expressServer = app.listen(PORT, () =>
+  console.log(`Server running on port ${PORT}`)
+);
+const io = socketio(expressServer, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  }
+});
 
 const rooms = [];  
 

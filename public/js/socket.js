@@ -14,14 +14,12 @@ const formData = window.formData;  // username & roomId
 // ---------------------------------------------
 //  CONNECT TO SERVER WITH QUERY PARAMETERS
 // ---------------------------------------------
-const socket = io("http://localhost:5000", {
+const socket = io(window.location.origin, {
     query: {
         username: formData.username,
         roomId: formData.roomId
-    },
-    reconnection: false
+    }
 });
-
 // ---------------------------------------------
 //  ON CONNECT
 // ---------------------------------------------
